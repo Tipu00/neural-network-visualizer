@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch a neural network read your handwriting</title>
+<meta name="description" content="Draw a digit and see a neural network, built from scratch, light up as it works out what you wrote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="side">
+    <h1>Watch a neural network read your handwriting</h1>
+    <div class="pad-wrap">
+      <canvas id="pad" role="img" aria-label="Drawing pad. Draw a digit from 0 to 9 with a mouse, finger or pen."></canvas>
+      <p id="hint">Draw a digit, 0 to 9</p>
+    </div>
+    <div class="buttons">
+      <button id="clear" type="button">Clear</button>
+      <button id="example" type="button">Draw one for me</button>
+    </div>
+    <p id="answer" aria-live="polite"></p>
+  </section>
+  <section class="stage">
+    <canvas id="net" role="img" aria-label="The neural network in 3D. Its neurons light up as you draw."></canvas>
+    <figure id="peek" hidden>
+      <canvas width="28" height="28"></canvas>
+      <figcaption>Ink on gold wakes this neuron. Ink on white quiets it.</figcaption>
+    </figure>
+  </section>
+  <footer>
+    <p><span class="key gold"></span>pushes the next neuron up <span class="key white"></span>holds it back</p>
+    <p>Drag to turn the network. Point at or tap a neuron in the second layer to see what it looks for.</p>
+    <p>It only knows digits, so it will call a cat a number too.</p>
+  </footer>
+</main>
+<script src="weights.js"></script>
+<script src="network.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
